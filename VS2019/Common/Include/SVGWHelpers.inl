@@ -24,6 +24,9 @@ inline bool __fastcall IsOkOrFalse(HRESULT hr)
 {
 	return (S_OK == hr) | (S_FALSE == hr);
 }
+#ifdef IsAllocOk
+#undef IsAllocOk
+#endif
 inline bool __fastcall IsAllocOk(HRESULT hr)
 {
 	return wcx::IsOkOrFalse(hr);

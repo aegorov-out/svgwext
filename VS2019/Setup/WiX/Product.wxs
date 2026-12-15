@@ -106,8 +106,83 @@
 						<RegistryValue Type="string" Name="ThreadingModel" Value="Both"/>
 					</RegistryKey>
 
-					<RegistryKey Key="Formats\(var.GUID_WICPixelFormat32bppBGRA)" ForceCreateOnInstall="yes"/>
-					<RegistryKey Key="Formats\(var.GUID_WICPixelFormat32bppPBGRA)" ForceCreateOnInstall="yes"/>
+					<!-- Match WriteSvgPatterns in Regsvr.cpp. QueryCapability validates the document. -->
+					<RegistryKey Key="Patterns">
+						<RegistryKey Key="0">
+							<RegistryValue Type="integer" Name="Position" Value="0"/>
+							<RegistryValue Type="integer" Name="Length" Value="4"/>
+							<RegistryValue Type="binary" Name="Pattern" Value="3C737667"/>
+							<RegistryValue Type="binary" Name="Mask" Value="FFFFFFFF"/>
+						</RegistryKey>
+						<RegistryKey Key="1">
+							<RegistryValue Type="integer" Name="Position" Value="0"/>
+							<RegistryValue Type="integer" Name="Length" Value="5"/>
+							<RegistryValue Type="binary" Name="Pattern" Value="3C3F786D6C"/>
+							<RegistryValue Type="binary" Name="Mask" Value="FFFFFFFFFF"/>
+						</RegistryKey>
+						<RegistryKey Key="2">
+							<RegistryValue Type="integer" Name="Position" Value="0"/>
+							<RegistryValue Type="integer" Name="Length" Value="4"/>
+							<RegistryValue Type="binary" Name="Pattern" Value="3C212D2D"/>
+							<RegistryValue Type="binary" Name="Mask" Value="FFFFFFFF"/>
+						</RegistryKey>
+						<RegistryKey Key="3">
+							<RegistryValue Type="integer" Name="Position" Value="0"/>
+							<RegistryValue Type="integer" Name="Length" Value="13"/>
+							<RegistryValue Type="binary" Name="Pattern" Value="3C21444F435459504520737667"/>
+							<RegistryValue Type="binary" Name="Mask" Value="FFFFFFFFFFFFFFFFFFFFFFFFFF"/>
+						</RegistryKey>
+						<RegistryKey Key="4">
+							<RegistryValue Type="integer" Name="Position" Value="0"/>
+							<RegistryValue Type="integer" Name="Length" Value="4"/>
+							<RegistryValue Type="binary" Name="Pattern" Value="EFBBBF3C"/>
+							<RegistryValue Type="binary" Name="Mask" Value="FFFFFFFF"/>
+						</RegistryKey>
+						<RegistryKey Key="5">
+							<RegistryValue Type="integer" Name="Position" Value="0"/>
+							<RegistryValue Type="integer" Name="Length" Value="4"/>
+							<RegistryValue Type="binary" Name="Pattern" Value="FFFE3C00"/>
+							<RegistryValue Type="binary" Name="Mask" Value="FFFFFFFF"/>
+						</RegistryKey>
+						<RegistryKey Key="6">
+							<RegistryValue Type="integer" Name="Position" Value="0"/>
+							<RegistryValue Type="integer" Name="Length" Value="4"/>
+							<RegistryValue Type="binary" Name="Pattern" Value="FEFF003C"/>
+							<RegistryValue Type="binary" Name="Mask" Value="FFFFFFFF"/>
+						</RegistryKey>
+						<RegistryKey Key="7">
+							<RegistryValue Type="integer" Name="Position" Value="0"/>
+							<RegistryValue Type="integer" Name="Length" Value="3"/>
+							<RegistryValue Type="binary" Name="Pattern" Value="1F8B08"/>
+							<RegistryValue Type="binary" Name="Mask" Value="FFFFFF"/>
+						</RegistryKey>
+						<RegistryKey Key="8">
+							<RegistryValue Type="integer" Name="Position" Value="0"/>
+							<RegistryValue Type="integer" Name="Length" Value="2"/>
+							<RegistryValue Type="binary" Name="Pattern" Value="0A3C"/>
+							<RegistryValue Type="binary" Name="Mask" Value="FFFF"/>
+						</RegistryKey>
+						<RegistryKey Key="9">
+							<RegistryValue Type="integer" Name="Position" Value="0"/>
+							<RegistryValue Type="integer" Name="Length" Value="3"/>
+							<RegistryValue Type="binary" Name="Pattern" Value="0D0A3C"/>
+							<RegistryValue Type="binary" Name="Mask" Value="FFFFFF"/>
+						</RegistryKey>
+						<RegistryKey Key="10">
+							<RegistryValue Type="integer" Name="Position" Value="0"/>
+							<RegistryValue Type="integer" Name="Length" Value="2"/>
+							<RegistryValue Type="binary" Name="Pattern" Value="203C"/>
+							<RegistryValue Type="binary" Name="Mask" Value="FFFF"/>
+						</RegistryKey>
+						<RegistryKey Key="11">
+							<RegistryValue Type="integer" Name="Position" Value="0"/>
+							<RegistryValue Type="integer" Name="Length" Value="2"/>
+							<RegistryValue Type="binary" Name="Pattern" Value="093C"/>
+							<RegistryValue Type="binary" Name="Mask" Value="FFFF"/>
+						</RegistryKey>
+					</RegistryKey>
+					<RegistryKey Key="Formats\$(var.GUID_WICPixelFormat32bppBGRA)" ForceCreateOnInstall="yes"/>
+					<RegistryKey Key="Formats\$(var.GUID_WICPixelFormat32bppPBGRA)" ForceCreateOnInstall="yes"/>
 				</RegistryKey>
 
 				<RegistryKey Root="HKCR" Key="$(var.RegPath_WICDecoders)\$(var.CLSID_SvgDecoder)" ForceDeleteOnUninstall="yes">
@@ -163,8 +238,8 @@
 						</RegistryKey>
 					</RegistryKey>
 
-					<RegistryKey Key="Formats\(var.GUID_WICPixelFormat32bppBGRA)" ForceCreateOnInstall="yes"/>
-					<RegistryKey Key="Formats\(var.GUID_WICPixelFormat32bppPBGRA)" ForceCreateOnInstall="yes"/>
+					<RegistryKey Key="Formats\$(var.GUID_WICPixelFormat32bppBGRA)" ForceCreateOnInstall="yes"/>
+					<RegistryKey Key="Formats\$(var.GUID_WICPixelFormat32bppPBGRA)" ForceCreateOnInstall="yes"/>
 				</RegistryKey>
 
 				<RegistryKey Root="HKCR" Key="$(var.RegPath_WICDecoders)\$(var.CLSID_WmfDecoder)" ForceDeleteOnUninstall="yes">

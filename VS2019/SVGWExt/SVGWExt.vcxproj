@@ -279,8 +279,15 @@ rmdir $(SolutionDir)common\lib</Command>
 rmdir $(SolutionDir)common\lib</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
+  <!-- Keep the resource in sync with MAKEDATEVERSION in DllMain.cpp. -->
+  <PropertyGroup>
+    <BuildYear>$([System.DateTime]::Now.Year)</BuildYear>
+    <BuildMonthDay>$([MSBuild]::Add($([MSBuild]::Multiply($([System.DateTime]::Now.Month), 256)), $([System.DateTime]::Now.Day)))</BuildMonthDay>
+  </PropertyGroup>
   <ItemGroup>
-    <ResourceCompile Include="Resource.rc" />
+    <ResourceCompile Include="Resource.rc">
+      <PreprocessorDefinitions>SVG_YEAR=$(BuildYear);SVG_MONTHDAY=$(BuildMonthDay);%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ResourceCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\Common\Include\exCmnInc.h" />
@@ -339,6 +346,7 @@ rmdir $(SolutionDir)common\lib</Command>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClCompile>
     <ClCompile Include="DllMain.cpp">
+      <PreprocessorDefinitions>SVG_YEAR=$(BuildYear);SVG_MONTHDAY=$(BuildMonthDay);%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
       </PrecompiledHeaderFile>
       <PrecompiledHeaderOutputFile Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">

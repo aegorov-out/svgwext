@@ -53,7 +53,6 @@ STDAPI DllInstall(BOOL bInstall, _In_opt_ PCWSTR szCmdLine)
 #ifdef WCX_SUPPORT_SELFREG	////////////////////////////////////////////
 namespace RootNamespace {
 
-constexpr DWORD REGSAM_WRITE = KEY_WRITE;
 constexpr DWORD REGSAM_CREATE_SUBKEY = (KEY_WRITE & ~KEY_SET_VALUE);
 constexpr DWORD REGSAM_SET_VALUE = (KEY_WRITE & ~KEY_CREATE_SUB_KEY);
 
@@ -239,6 +238,7 @@ class RegSvr : public Uncopyable_
 	HRESULT WritePropLists(_In_ HKEY hKey, _In_ PCWSTR szDotExt, _In_reads_(PROPLIST_COUNT) const PCSTR* rgszList, bool option = false) const;
 
 	HRESULT RegisterSvgDecoder();
+	HRESULT WriteSvgPatterns() const;
 	HRESULT RegisterWmfDecoder();
 	HRESULT WriteWmfEmfPatterns() const;
 	static NOALIAS HRESULT WritePattern(_In_ HKEY hKey, _In_ PCWSTR szIndex, DWORD32 Length,
@@ -658,9 +658,39 @@ HRESULT RegSvr::RegisterSvgDecoder()
 			};
 			hr = SetDecoderInfoValues(Values, 4);
 			if (SUCCEEDED(hr))
-				hr = S_OK;
+				hr = WriteSvgPatterns();
 		}
 	}
+	return hr;
+}
+
+
+HRESULT RegSvr::WriteSvgPatterns() const
+{
+	// These are candidates only. QueryCapability checks the SVG root element.
+	// Keep the indices and bytes in sync with the SVGDecoder component in Product.wxs.
+	#define SVG_PATTERN(index, bytes) { L##index, bytes, sizeof(bytes) - 1 }
+	static const struct { PCWSTR index; PCSTR bytes; DWORD length; } patterns[] = {
+		SVG_PATTERN("0", "<svg"), SVG_PATTERN("1", "<?xml"), SVG_PATTERN("2", "<!--"),
+		SVG_PATTERN("3", "<!DOCTYPE svg"), SVG_PATTERN("4", "\xEF\xBB\xBF<"),
+		SVG_PATTERN("5", "\xFF\xFE<\x00"), SVG_PATTERN("6", "\xFE\xFF\x00<"),
+		SVG_PATTERN("7", "\x1F\x8B\x08"), SVG_PATTERN("8", "\n<"), SVG_PATTERN("9", "\r\n<"),
+		SVG_PATTERN("10", " <"), SVG_PATTERN("11", "\t<")
+	};
+	#undef SVG_PATTERN
+	HKEY key;
+	HRESULT hr = CreateKey(m_hkClass, L"Patterns", REGSAM_CREATE_SUBKEY, &key);
+	if (hr != S_OK)
+		return hr;
+	BYTE mask[sizeof("<!DOCTYPE svg")];
+	memset(mask, 0xFF, sizeof(mask));
+	for (const auto& pattern : patterns)
+	{
+		hr = WritePattern(key, pattern.index, pattern.length, pattern.bytes, mask);
+		if (FAILED(hr))
+			break;
+	}
+	::RegCloseKey(key);
 	return hr;
 }
 
@@ -1039,7 +1069,8 @@ NOALIAS NOINLINE HRESULT RegSvr::SetValue(_In_ HKEY hKey, _In_opt_ PCWSTR szName
 NOALIAS HRESULT RegSvr::SetValue(_In_ HKEY hKey, const UValData& Value)
 {
 	PCWSTR szValue = Value.szWideVal;
-	UINT cchValue = (UINT)(Value.cchValue + 1) * sizeof(WCHAR);
+	// The string overload of SetValue adds the terminator and converts to bytes.
+	UINT cchValue = (UINT)Value.cchValue;
 	if (Value_DWORD == Value.cchValue)
 		return SetValue(hKey, Value.szName, REG_DWORD, &Value.dwValue, sizeof(Value.dwValue));
 	if (Value.cchValue < 0)
