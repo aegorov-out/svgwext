@@ -30,6 +30,7 @@ class SvgDecoder : public DecoderBase
 public:
 	SvgDecoder() : DecoderBase(1) {}
 	virtual ~SvgDecoder() { if (m_svgDoc) m_svgDoc->Release(); }
+	HRESULT STDMETHODCALLTYPE QueryInterface(REFIID riid, _COM_Outptr_ void** ppvObject) override;
 
 	_Success_(return == S_OK) HRESULT CreateCpuReadBitmapWT(D2D_SIZE_U targSize,
 		WICBitmapTransformOptions transform, _COM_Outptr_ ID2D1Bitmap1** ppbmMap);

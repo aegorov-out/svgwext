@@ -106,14 +106,10 @@ static NOINLINE HRESULT VerifyWinVersion()
 	if (g_initFlags & INITINF_WINVER_OK)
 		return S_OK;
 
-	OSVERSIONINFOEXW vi;
-	vi.dwOSVersionInfoSize = sizeof(vi);
-	vi.dwMajorVersion = 10;
-	vi.dwMinorVersion = 0;
-	vi.dwBuildNumber = 15063;
-	if (::VerifyVersionInfoW(&vi, VER_MAJORVERSION|VER_BUILDNUMBER,
-		::VerSetConditionMask(::VerSetConditionMask(0, VER_MAJORVERSION, VER_GREATER_EQUAL),
-			VER_BUILDNUMBER, VER_GREATER_EQUAL)))
+	// VerifyVersionInfoW can report an older OS for hosts without a supportedOS manifest.
+	const HMODULE kernel = ::GetModuleHandleW(L"kernel32.dll");
+	const auto* ver = kernel ? wcGetModuleVersionResource(kernel) : nullptr;
+	if (ver && HIWORD(ver->dwFileVersionMS) >= 10 && HIWORD(ver->dwFileVersionLS) >= 15063)
 	{
 		g_initFlags |= INITINF_WINVER_OK;
 		return S_OK;

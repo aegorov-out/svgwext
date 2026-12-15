@@ -64,6 +64,20 @@ Error_:
 }
 
 
+HRESULT SvgDecoder::QueryInterface(REFIID riid, _COM_Outptr_ void** ppvObject)
+{
+	// Photo Viewer fails on the SVG transform path. Let WIC scale the decoded frame.
+	if (IsEqualIID(riid, IID_IWICBitmapSourceTransform))
+	{
+		if (!ppvObject)
+			return E_POINTER;
+		*ppvObject = nullptr;
+		return E_NOINTERFACE;
+	}
+	return DecoderBase::QueryInterface(riid, ppvObject);
+}
+
+
 HRESULT SvgDecoder::QueryCapability(__RPC__in_opt IStream* pIStream, __RPC__out DWORD* pdwCapability)
 {
 	HRESULT hr = E_INVALIDARG;

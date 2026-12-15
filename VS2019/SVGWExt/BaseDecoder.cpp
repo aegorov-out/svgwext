@@ -14,8 +14,9 @@ namespace RootNamespace {
 WARNING_SUPPRESS(6101 6388 28196)
 HRESULT DecoderBase::QueryInterface(REFIID riid, _COM_Outptr_ void** ppvObject)
 {
-	const HRESULT hr = QueryInterfaceImpl_(riid, ppvObject, 3, QI_ARG(IWICBitmapDecoder, this),
-				QI_ARG(IWICBitmapFrameDecode, this), QI_ARG(IWICBitmapSourceTransform, this));
+	const HRESULT hr = QueryInterfaceImpl_(riid, ppvObject, 4, QI_ARG(IWICBitmapDecoder, this),
+				QI_ARG(IWICBitmapFrameDecode, this), QI_ARG(IWICBitmapSource, this),
+				QI_ARG(IWICBitmapSourceTransform, this));
 	if (S_OK == hr)
 		_InterlockedIncrement(&m_cRef);
 	return hr;
