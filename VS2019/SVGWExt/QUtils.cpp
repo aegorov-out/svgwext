@@ -171,23 +171,21 @@ NOALIAS HRESULT STDMETHODCALLTYPE ReturnInfoEmptyString(UINT cchBuff,
 NOALIAS HRESULT ReturnInfoRealString(_In_reads_(cchValue) PCWCH wcsValue, UINT cchValue,
 		UINT cchBuff, __RPC__inout_ecount_full_opt(cchBuff) WCHAR* wcBuff, __RPC__out UINT* pcchActual)
 {
+	// WIC callers allocate exactly the number of characters reported here.
+	if (pcchActual)
+		*pcchActual = cchValue + 1;
 	if (wcBuff && cchBuff)
 	{
 		if (cchBuff > cchValue)
 		{
 			wmemcpy(wcBuff, wcsValue, cchValue);
 			wcBuff[cchValue] = 0;
-			if (pcchActual)
-				*pcchActual = cchValue;
 			return S_OK;
 		}
 		return __HRESULT_FROM_WIN32(ERROR_INSUFFICIENT_BUFFER);
 	}
 	else if (pcchActual && !wcBuff && !cchBuff)
-	{
-		*pcchActual = cchValue;
 		return S_OK;
-	}
 	return E_INVALIDARG;
 }
 
